@@ -1,0 +1,1746 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NewCore Roleplay - Onde cada história cria um novo mundo</title>
+<meta name="description" content="NewCore Roleplay - O servidor de roleplay mais imersivo e inovador. Junta-te à nossa comunidade e vive a experiência definitiva." />
+<meta property="og:title" content="NewCore Roleplay" />
+<meta property="og:description" content="Onde cada história cria um novo mundo." />
+<meta property="og:type" content="website" />
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="assets/images/logo.png" />
+<link rel="shortcut icon" href="assets/images/logo.png" type="image/x-icon" />
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com">
+</script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+</script>
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+</script>
+<!-- Custom CSS -->
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>    tailwind.config = {      theme: {        extend: {          fontFamily: {            'outfit': ['Outfit', 'sans-serif'],            'orbitron': ['Orbitron', 'sans-serif'],          },          colors: {            'nc-black': '#030308',            'nc-dark': '#08080f',            'nc-darker': '#0d0d1a',            'nc-card': '#10101e',            'nc-purple': '#7c3aed',            'nc-purple-bright': '#a855f7',            'nc-purple-glow': '#c084fc',            'nc-blue': '#1d4ed8',            'nc-blue-bright': '#3b82f6',            'nc-blue-electric': '#60a5fa',            'nc-cyan': '#06b6d4',            'nc-white': '#f8fafc',            'nc-gray': '#94a3b8',          },          backgroundImage: {            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',          },          animation: {            'float': 'float 6s ease-in-out infinite',            'pulse-glow': 'pulseGlow 2s ease-in-out infinite',            'scan-line': 'scanLine 4s linear infinite',            'spin-slow': 'spin 12s linear infinite',          }        }      }    }  </script>
+</head>
+<body class="bg-nc-black font-outfit text-nc-white overflow-x-hidden">
+<!-- CANVAS Three.js Background -->
+<canvas id="three-canvas" class="fixed inset-0 z-0 pointer-events-none">
+</canvas>
+<!-- Noise Overlay -->
+<div class="noise-overlay fixed inset-0 z-0 pointer-events-none opacity-30">
+</div>
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<!-- Logo -->
+<a href="#inicio" class="flex items-center gap-2 group cursor-pointer" id="nav-logo">
+<div class="logo-icon relative w-12 h-12">
+<div class="logo-protect w-12 h-12">
+<img src="assets/images/logo.png" alt="" class="w-12 h-12 rounded-xl object-cover shadow-lg shadow-nc-purple/50 group-hover:shadow-nc-purple-glow/70 transition-all duration-300 group-hover:scale-105" />
+<div class="logo-protect-overlay rounded-xl" oncontextmenu="return false;"></div>
+</div>
+<div class="absolute inset-0 rounded-xl bg-nc-purple/0 group-hover:bg-nc-purple/10 blur-md transition-all duration-300 pointer-events-none">
+</div>
+</div>
+<div class="flex flex-col leading-tight">
+<span class="font-orbitron font-black text-white text-sm tracking-widest">NEWCORE</span>
+<span class="font-outfit font-light text-nc-purple-glow text-xs tracking-[0.3em] uppercase">Roleplay</span>
+</div>
+</a>
+<!-- Desktop Menu -->
+<div class="hidden lg:flex items-center gap-1">
+<a href="#inicio" class="nav-link px-4 py-2 text-sm font-medium text-nc-gray hover:text-white transition-colors duration-300 relative group">          Início          <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-nc-purple to-nc-blue-bright group-hover:w-4/5 transition-all duration-300">
+</span>
+</a>
+<a href="#sobre" class="nav-link px-4 py-2 text-sm font-medium text-nc-gray hover:text-white transition-colors duration-300 relative group">          Sobre          <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-nc-purple to-nc-blue-bright group-hover:w-4/5 transition-all duration-300">
+</span>
+</a>
+<a href="#equipa" class="nav-link px-4 py-2 text-sm font-medium text-nc-gray hover:text-white transition-colors duration-300 relative group">          Equipa          <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-nc-purple to-nc-blue-bright group-hover:w-4/5 transition-all duration-300">
+</span>
+</a>
+<a href="#regras" class="nav-link px-4 py-2 text-sm font-medium text-nc-gray hover:text-white transition-colors duration-300 relative group">          Regras          <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-nc-purple to-nc-blue-bright group-hover:w-4/5 transition-all duration-300">
+</span>
+</a>
+<a href="#stats" class="nav-link px-4 py-2 text-sm font-medium text-nc-gray hover:text-white transition-colors duration-300 relative group">          Estatísticas          <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-nc-purple to-nc-blue-bright group-hover:w-4/5 transition-all duration-300">
+</span>
+</a>
+<a href="#galeria" class="nav-link px-4 py-2 text-sm font-medium text-nc-gray hover:text-white transition-colors duration-300 relative group">          Galeria          <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-nc-purple to-nc-blue-bright group-hover:w-4/5 transition-all duration-300">
+</span>
+</a>
+</div>
+<!-- CTA Buttons -->
+<div class="hidden lg:flex items-center gap-3">
+<a href="https://discord.gg/x35dvAZFA7" id="nav-discord-btn" class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border border-nc-purple/40 text-nc-purple-glow hover:bg-nc-purple/10 hover:border-nc-purple transition-all duration-300">
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+</svg>          Discord        </a>
+<a href="#como-entrar" id="nav-play-btn" class="btn-primary px-5 py-2 rounded-lg text-sm font-bold text-white">          Como Entrar        </a>
+</div>
+<!-- Mobile Hamburger -->
+<button id="mobile-menu-btn" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Abrir menu">
+<span class="hamburger-line w-6 h-0.5 bg-white transition-all duration-300">
+</span>
+<span class="hamburger-line w-4 h-0.5 bg-nc-purple transition-all duration-300">
+</span>
+<span class="hamburger-line w-6 h-0.5 bg-white transition-all duration-300">
+</span>
+</button>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="lg:hidden hidden bg-nc-dark/95 backdrop-blur-xl border-t border-white/5">
+<div class="px-6 py-4 flex flex-col gap-1">
+<a href="#inicio" class="mobile-nav-link py-3 text-nc-gray hover:text-white border-b border-white/5 transition-colors">Início</a>
+<a href="#sobre" class="mobile-nav-link py-3 text-nc-gray hover:text-white border-b border-white/5 transition-colors">Sobre</a>
+<a href="#equipa" class="mobile-nav-link py-3 text-nc-gray hover:text-white border-b border-white/5 transition-colors">Equipa</a>
+<a href="#regras" class="mobile-nav-link py-3 text-nc-gray hover:text-white border-b border-white/5 transition-colors">Regras</a>
+<a href="#stats" class="mobile-nav-link py-3 text-nc-gray hover:text-white border-b border-white/5 transition-colors">Estatísticas</a>
+<a href="#galeria" class="mobile-nav-link py-3 text-nc-gray hover:text-white border-b border-white/5 transition-colors">Galeria</a>
+<div class="flex gap-3 pt-4">
+<a href="https://discord.gg/x35dvAZFA7" class="flex-1 text-center py-2.5 rounded-lg border border-nc-purple/40 text-nc-purple-glow text-sm font-semibold">Discord</a>
+<a href="#como-entrar" id="mobile-play-btn" class="flex-1 text-center py-2.5 rounded-lg btn-primary text-white text-sm font-bold">Como Entrar</a>
+</div>
+</div>
+</div>
+</nav>
+<!-- ===================== HERO SECTION ===================== -->
+<section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<!-- Hero Background -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-br from-nc-darker via-nc-black to-nc-darker">
+</div>
+<div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(124,58,237,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.3) 1px, transparent 1px); background-size: 80px 80px;">
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-nc-black/70 via-nc-black/40 to-nc-black">
+</div>
+<div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(124,58,237,0.2), transparent)">
+</div>
+</div>
+<!-- Glowing orbs -->
+<div class="orb orb-1 absolute w-[600px] h-[600px] rounded-full pointer-events-none">
+</div>
+<div class="orb orb-2 absolute w-[400px] h-[400px] rounded-full pointer-events-none">
+</div>
+<!-- Scan line effect -->
+<div class="scan-line-hero absolute inset-0 pointer-events-none z-10">
+</div>
+<!-- Hero Content -->
+<div class="relative z-20 text-center px-6 max-w-5xl mx-auto">
+<!-- Badge -->
+<div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 backdrop-blur-sm mb-8 opacity-0">
+<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" style="animation-duration: 0.8s;">
+</span>
+<span class="text-xs font-semibold tracking-[0.2em] text-amber-400 uppercase coming-soon-text">A Preparar a V1</span>
+</div>
+<!-- Main Title / Logo -->
+<div id="hero-title" class="mb-6 opacity-0">
+<div class="hero-logo-wrap relative inline-block">
+<div class="logo-protect w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 mx-auto">
+<img src="assets/images/logo.png" alt="" class="hero-logo w-full h-full object-contain" style="filter: drop-shadow(0 0 30px rgba(168,85,247,0.6)) drop-shadow(0 0 60px rgba(124,58,237,0.3));" />
+<div class="logo-protect-overlay" oncontextmenu="return false;"></div>
+</div>
+<div class="absolute inset-0 rounded-full bg-nc-purple/5 blur-3xl pointer-events-none">
+</div>
+</div>
+<div class="mt-2">
+<span class="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-white hero-title-line-1 block">NEWCORE</span>
+<span class="block text-lg sm:text-xl md:text-2xl font-light tracking-[0.5em] text-nc-gray mt-1">ROLEPLAY</span>
+</div>
+</div>
+<!-- Tagline -->
+<p id="hero-tagline" class="text-lg sm:text-xl md:text-2xl text-nc-gray font-light max-w-2xl mx-auto mb-4 opacity-0 leading-relaxed">
+<span class="text-white font-medium">"</span>Onde cada história cria um novo mundo.<span class="text-white font-medium">"</span>
+</p>
+<p id="hero-sub" class="text-sm text-nc-gray/60 mb-12 opacity-0 tracking-widest uppercase">        A experiência definitiva de roleplay começa aqui      </p>
+<!-- Hero Buttons -->
+<div id="hero-btns" class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0">
+<a href="https://discord.gg/x35dvAZFA7" id="hero-discord-btn" class="group relative flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-white overflow-hidden btn-discord w-full sm:w-auto justify-center">
+<svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+</svg>
+<span class="relative z-10">Entrar no Discord</span>
+<div class="btn-shine absolute inset-0">
+</div>
+</a>
+<a href="#como-entrar" id="hero-play-btn" class="group relative flex items-center gap-3 px-8 py-4 rounded-xl font-bold overflow-hidden btn-primary w-full sm:w-auto justify-center">
+<svg class="w-5 h-5 relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>
+</svg>
+<span class="relative z-10 text-white">Como Entrar</span>
+<div class="btn-shine absolute inset-0">
+</div>
+</a>
+</div>
+<!-- Scroll indicator -->
+<div id="scroll-indicator" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0">
+<span class="text-xs tracking-widest text-nc-gray/50 uppercase">Scroll</span>
+<div class="scroll-mouse w-5 h-8 rounded-full border border-nc-gray/30 flex items-start justify-center pt-1.5">
+<div class="scroll-dot w-1 h-2 rounded-full bg-nc-purple-glow">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================== STATS SECTION ===================== -->
+<section id="stats" class="relative py-20 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-nc-black via-nc-darker to-nc-black pointer-events-none">
+</div>
+<!-- Horizontal line decorators -->
+<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-nc-purple/30 to-transparent">
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-nc-blue-bright/30 to-transparent">
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat 1 -->
+<div class="stat-card glass-card rounded-2xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+<div class="stat-icon w-12 h-12 rounded-xl bg-nc-purple/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-nc-purple/30 transition-colors">
+<svg class="w-6 h-6 text-nc-purple-glow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+<circle cx="9" cy="7" r="4"/>
+<path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+</svg>
+</div>
+<div class="stat-number font-orbitron font-black text-4xl text-white mb-1" data-target="0">0</div>
+<div class="text-nc-gray text-sm tracking-wider">Jogadores Ativos</div>
+</div>
+<!-- Stat 2 -->
+<div class="stat-card glass-card rounded-2xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+<div class="stat-icon w-12 h-12 rounded-xl bg-nc-blue-bright/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-nc-blue-bright/30 transition-colors">
+<svg class="w-6 h-6 text-nc-blue-electric" fill="currentColor" viewBox="0 0 24 24">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+</svg>
+</div>
+<div class="stat-number font-orbitron font-black text-4xl text-white mb-1" data-target="680">0</div>
+<div class="text-nc-gray text-sm tracking-wider">Membros Discord</div>
+</div>
+<!-- Stat 3 -->
+<div class="stat-card glass-card rounded-2xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+<div class="stat-icon w-12 h-12 rounded-xl bg-nc-cyan/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-nc-cyan/30 transition-colors">
+<svg class="w-6 h-6 text-nc-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<rect x="1" y="3" width="15" height="13"/>
+<polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+<circle cx="5.5" cy="18.5" r="2.5"/>
+<circle cx="18.5" cy="18.5" r="2.5"/>
+</svg>
+</div>
+<div class="stat-number font-orbitron font-black text-4xl text-white mb-1" data-target="0">0</div>
+<div class="text-nc-gray text-sm tracking-wider">Veículos</div>
+</div>
+<!-- Stat 4 -->
+<div class="stat-card glass-card rounded-2xl p-6 text-center group hover:-translate-y-1 transition-transform duration-300">
+<div class="stat-icon w-12 h-12 rounded-xl bg-nc-purple/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-nc-purple/30 transition-colors">
+<svg class="w-6 h-6 text-nc-purple-glow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+</svg>
+</div>
+<div class="stat-number font-orbitron font-black text-4xl text-white mb-1" data-target="0">0</div>
+<div class="text-nc-gray text-sm tracking-wider">Empregos únicos</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================== SOBRE / FEATURES SECTION ===================== -->
+<section id="sobre" class="relative py-28 overflow-hidden">
+<div class="absolute inset-0 bg-nc-darker pointer-events-none">
+</div>
+<!-- Decorative grid -->
+<div class="cyber-grid absolute inset-0 opacity-5 pointer-events-none">
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6">
+<!-- Section Header -->
+<div class="text-center mb-20 section-header">
+<div class="inline-block px-3 py-1 rounded-full border border-nc-purple/30 bg-nc-purple/10 text-nc-purple-glow text-xs tracking-widest uppercase mb-4">Sobre o Servidor</div>
+<h2 class="font-orbitron font-black text-4xl sm:text-5xl text-white mb-4">          Porque <span class="text-gradient">NewCore</span>?        </h2>
+<p class="text-nc-gray max-w-xl mx-auto leading-relaxed">Uma experiência de roleplay sem paralelo, construída com tecnologia de ponta e uma comunidade apaixonada.</p>
+</div>
+<!-- Feature Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="feature-card glass-card rounded-2xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-default">
+<div class="feature-icon w-14 h-14 rounded-xl mb-6 flex items-center justify-center bg-gradient-to-br from-nc-purple to-nc-purple-bright shadow-lg shadow-nc-purple/30 group-hover:shadow-nc-purple/60 transition-shadow">
+<svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+</svg>
+</div>
+<h3 class="font-orbitron font-bold text-xl text-white mb-3">Performance Máxima</h3>
+<p class="text-nc-gray leading-relaxed text-sm">Servidores dedicados de alta performance com latência ultra-baixa para uma experiência sem lag.</p>
+<div class="feature-line mt-6 h-px bg-gradient-to-r from-nc-purple/50 to-transparent group-hover:from-nc-purple transition-all duration-500">
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="feature-card glass-card rounded-2xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-default">
+<div class="feature-icon w-14 h-14 rounded-xl mb-6 flex items-center justify-center bg-gradient-to-br from-nc-blue to-nc-blue-bright shadow-lg shadow-nc-blue/30 group-hover:shadow-nc-blue-bright/60 transition-shadow">
+<svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+</svg>
+</div>
+<h3 class="font-orbitron font-bold text-xl text-white mb-3">Economia Realista</h3>
+<p class="text-nc-gray leading-relaxed text-sm">Sistema económico avançado com mais de 120 empregos, propriedades e negócios geridos pela comunidade.</p>
+<div class="feature-line mt-6 h-px bg-gradient-to-r from-nc-blue-bright/50 to-transparent group-hover:from-nc-blue-bright transition-all duration-500">
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="feature-card glass-card rounded-2xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-default">
+<div class="feature-icon w-14 h-14 rounded-xl mb-6 flex items-center justify-center bg-gradient-to-br from-nc-cyan to-nc-blue-bright shadow-lg shadow-nc-cyan/30 group-hover:shadow-nc-cyan/60 transition-shadow">
+<svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="10"/>
+<path d="M12 8v4l3 3"/>
+</svg>
+</div>
+<h3 class="font-orbitron font-bold text-xl text-white mb-3">Scripts Exclusivos</h3>
+<p class="text-nc-gray leading-relaxed text-sm">Mais de 200 scripts desenvolvidos internamente, criando mecânicas únicas que não encontras em nenhum outro servidor.</p>
+<div class="feature-line mt-6 h-px bg-gradient-to-r from-nc-cyan/50 to-transparent group-hover:from-nc-cyan transition-all duration-500">
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="feature-card glass-card rounded-2xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-default">
+<div class="feature-icon w-14 h-14 rounded-xl mb-6 flex items-center justify-center bg-gradient-to-br from-pink-600 to-nc-purple shadow-lg shadow-pink-600/30 group-hover:shadow-pink-600/60 transition-shadow">
+<svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+</svg>
+</div>
+<h3 class="font-orbitron font-bold text-xl text-white mb-3">Comunidade Ativa</h3>
+<p class="text-nc-gray leading-relaxed text-sm">Mais de 680 membros no Discord, eventos semanais e uma staff dedicada disponível 24/7.</p>
+<div class="feature-line mt-6 h-px bg-gradient-to-r from-pink-600/50 to-transparent group-hover:from-pink-600 transition-all duration-500">
+</div>
+</div>
+<!-- Feature 5 -->
+<div class="feature-card glass-card rounded-2xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-default">
+<div class="feature-icon w-14 h-14 rounded-xl mb-6 flex items-center justify-center bg-gradient-to-br from-amber-500 to-orange-600 shadow-lg shadow-amber-500/30 group-hover:shadow-amber-500/60 transition-shadow">
+<svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</div>
+<h3 class="font-orbitron font-bold text-xl text-white mb-3">Eventos Exclusivos</h3>
+<p class="text-nc-gray leading-relaxed text-sm">Eventos temáticos mensais, corridas, torneios e missões especiais com prémios únicos.</p>
+<div class="feature-line mt-6 h-px bg-gradient-to-r from-amber-500/50 to-transparent group-hover:from-amber-500 transition-all duration-500">
+</div>
+</div>
+<!-- Feature 6 -->
+<div class="feature-card glass-card rounded-2xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-default">
+<div class="feature-icon w-14 h-14 rounded-xl mb-6 flex items-center justify-center bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/30 group-hover:shadow-emerald-500/60 transition-shadow">
+<svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 18v3"/>
+</svg>
+</div>
+<h3 class="font-orbitron font-bold text-xl text-white mb-3">Suporte Dedicado</h3>
+<p class="text-nc-gray leading-relaxed text-sm">Nossa equipe está disponível 24/7. Para suporte rápido, utilize nosso canal oficial no Discord; garantimos resposta ágil, pois sua experiência é nossa prioridade máxima.</p>
+<div class="feature-line mt-6 h-px bg-gradient-to-r from-emerald-500/50 to-transparent group-hover:from-emerald-500 transition-all duration-500">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================== EQUIPA SECTION ===================== -->
+<section id="equipa" class="relative py-28 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-nc-darker via-nc-black to-nc-darker pointer-events-none">
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-nc-purple/5 blur-3xl rounded-full pointer-events-none">
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 section-header">
+<div class="inline-block px-3 py-1 rounded-full border border-nc-blue-bright/30 bg-nc-blue-bright/10 text-nc-blue-electric text-xs tracking-widest uppercase mb-4">A Nossa Equipa</div>
+<h2 class="font-orbitron font-black text-4xl sm:text-5xl text-white mb-4">Os <span class="text-gradient-blue">Guardiões</span> do Server</h2>
+<p class="text-nc-gray max-w-xl mx-auto leading-relaxed">Profissionais dedicados que trabalham diariamente para garantir a melhor experiência possível.</p>
+</div>
+<svg class="absolute w-0 h-0" aria-hidden="true">
+<defs>
+<linearGradient id="gCEO" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#3b82f6"/>
+</linearGradient>
+<linearGradient id="gCEOT" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#93c5fd"/>
+</linearGradient>
+<linearGradient id="gHA" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/>
+</linearGradient>
+<linearGradient id="gHAT" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#6ee7b7"/>
+</linearGradient>
+<linearGradient id="gDev" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/>
+</linearGradient>
+<linearGradient id="gDevT" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ddd6fe"/><stop offset="100%" stop-color="#67e8f9"/>
+</linearGradient>
+<linearGradient id="gAdmin" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#e11d48"/>
+</linearGradient>
+<linearGradient id="gAdminT" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#fda4af"/>
+</linearGradient>
+<linearGradient id="gSuper" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#a3e635"/><stop offset="100%" stop-color="#14b8a6"/>
+</linearGradient>
+<linearGradient id="gSuperT" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ecfccb"/><stop offset="100%" stop-color="#5eead4"/>
+</linearGradient>
+<linearGradient id="gSup" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/>
+</linearGradient>
+<linearGradient id="gSupT" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#ddd6fe"/>
+</linearGradient>
+</defs>
+</svg>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+<!-- CEO -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<defs><clipPath id="guiClip"><rect width="64" height="64" rx="12"/></clipPath></defs>
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gCEO)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gCEO)" stroke-width=".5" opacity=".15"/>
+<image href="assets/images/gui.png" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#guiClip)"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">guilhermexhd</h4>
+<p class="text-nc-blue-electric text-[10px] tracking-wider mb-2">CEO</p>
+</div>
+<!-- CEO -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<defs>
+<linearGradient id="kLogo" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#60a5fa"/>
+</linearGradient>
+<linearGradient id="kCrown" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/>
+</linearGradient>
+</defs>
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gCEO)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gCEO)" stroke-width=".5" opacity=".2"/>
+<path d="M22 20 L22 48 M22 34 Q30 24 38 20 M22 34 Q30 42 44 48" fill="none" stroke="url(#kLogo)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="42,15 44.5,20 50,20.5 46,24 47.5,29 42,26 36.5,29 38,24 34,20.5 39.5,20" fill="url(#kCrown)" opacity="0.8" transform="translate(-2,0)"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gCEO)" stroke-width="1.2"/>
+<polygon points="52,46 54.5,50 59,50.5 55.5,53.5 56.5,58 52,55.5 47.5,58 48.5,53.5 45,50.5 49.5,50" fill="url(#gCEO)"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">KadoH</h4>
+<p class="text-nc-blue-electric text-[10px] tracking-wider mb-2">CEO</p>
+</div>
+<!-- Head Admin -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gHA)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gHA)" stroke-width=".5" opacity=".15"/>
+<path d="M32 18v22a6 6 0 01-10 0" fill="none" stroke="url(#gHAT)" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 28l10-4 10 4" fill="none" stroke="url(#gHA)" stroke-width="1.5" opacity=".3" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gHA)" stroke-width="1.2"/>
+<path d="M52,45l-7,3v5c0,4,3.2,7.5,7,8c3.8-0.5,7-4,7-8v-5L52,45z" fill="url(#gHA)"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">joaocosta251</h4>
+<p class="text-emerald-400 text-[10px] tracking-wider mb-2">Head Admin</p>
+</div>
+<!-- Developer -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gDev)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gDev)" stroke-width=".5" opacity=".15"/>
+<circle cx="32" cy="30" r="10" fill="none" stroke="url(#gDevT)" stroke-width="3"/>
+<line x1="32" y1="22" x2="32" y2="38" stroke="url(#gDevT)" stroke-width="3" stroke-linecap="round"/>
+<line x1="28" y1="30" x2="36" y2="30" stroke="url(#gDevT)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gDev)" stroke-width="1.2"/>
+<path d="M48,49l-3,3l3,3M56,49l3,3l-3,3" fill="none" stroke="url(#gDev)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Giestas</h4>
+<p class="text-violet-400 text-[10px] tracking-wider mb-2">Developer</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gDev)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gDev)" stroke-width=".5" opacity=".15"/>
+<path d="M38 22c0-4-4-6-6-4s-4 4-2 6 6 4 6 8-2 6-6 6-6-4-4-6" fill="none" stroke="url(#gDevT)" stroke-width="3" stroke-linecap="round"/>
+<path d="M48 24l-4 4 4 4" fill="none" stroke="url(#gDev)" stroke-width="1.5" opacity=".25" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gDev)" stroke-width="1.2"/>
+<path d="M48,49l-3,3l3,3M56,49l3,3l-3,3" fill="none" stroke="url(#gDev)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Sacrefi</h4>
+<p class="text-violet-400 text-[10px] tracking-wider mb-2">Developer</p>
+</div>
+<!-- Administrador -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gAdmin)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gAdmin)" stroke-width=".5" opacity=".15"/>
+<ellipse cx="32" cy="32" rx="8" ry="11" fill="none" stroke="url(#gAdminT)" stroke-width="3"/>
+<circle cx="32" cy="32" r="2.5" fill="url(#gAdminT)"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gAdmin)" stroke-width="1.2"/>
+<path d="M47,52l3,3l5-5" fill="none" stroke="url(#gAdmin)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="52" r="7" fill="none" stroke="url(#gAdmin)" stroke-width="1.2"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Oliveira</h4>
+<p class="text-pink-400 text-[10px] tracking-wider mb-2">Administrador</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gAdmin)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gAdmin)" stroke-width=".5" opacity=".15"/>
+<path d="M38 22c0-4-4-6-6-4s-4 4-2 6 6 4 6 8-2 6-6 6-6-4-4-6" fill="none" stroke="url(#gAdminT)" stroke-width="3" stroke-linecap="round"/>
+<path d="M46 36c-2-4-4-6-8-6" fill="none" stroke="url(#gAdmin)" stroke-width="1.5" opacity=".25" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gAdmin)" stroke-width="1.2"/>
+<path d="M47,52l3,3l5-5" fill="none" stroke="url(#gAdmin)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="52" r="7" fill="none" stroke="url(#gAdmin)" stroke-width="1.2"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Sx</h4>
+<p class="text-pink-400 text-[10px] tracking-wider mb-2">Administrador</p>
+</div>
+<!-- Supervisao -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSuper)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSuper)" stroke-width=".5" opacity=".15"/>
+<path d="M24 44 L32 18 L40 44" fill="none" stroke="url(#gSuperT)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="27" y1="36" x2="37" y2="36" stroke="url(#gSuperT)" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSuper)" stroke-width="1.2"/>
+<path d="M52,46c-3,0-5.5,2-6.5,4.5c1,2.5,3.5,4.5,6.5,4.5s5.5-2,6.5-4.5c-1-2.5-3.5-4.5-6.5-4.5z" fill="none" stroke="url(#gSuper)" stroke-width="1.2"/>
+<circle cx="52" cy="50.5" r="1.5" fill="url(#gSuper)"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">albruno7</h4>
+<p class="text-lime-400 text-[10px] tracking-wider mb-2">Supervisao</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSuper)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSuper)" stroke-width=".5" opacity=".15"/>
+<path d="M26 20 L26 46 M26 33 L34 20 M26 33 L34 46" fill="none" stroke="url(#gSuperT)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 28l-4 6 4 6" fill="none" stroke="url(#gSuper)" stroke-width="1.5" opacity=".2" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSuper)" stroke-width="1.2"/>
+<path d="M52,46c-3,0-5.5,2-6.5,4.5c1,2.5,3.5,4.5,6.5,4.5s5.5-2,6.5-4.5c-1-2.5-3.5-4.5-6.5-4.5z" fill="none" stroke="url(#gSuper)" stroke-width="1.2"/>
+<circle cx="52" cy="50.5" r="1.5" fill="url(#gSuper)"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">KuZzKiZz</h4>
+<p class="text-lime-400 text-[10px] tracking-wider mb-2">Supervisao</p>
+</div>
+<!-- Suporte -->
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M22 20 L26 44 L32 30 L38 44 L42 20" fill="none" stroke="url(#gSupT)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Walls</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M22 44 L22 24 L32 38 L42 24 L42 44" fill="none" stroke="url(#gSupT)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">mkz</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M28 18 L28 46" fill="none" stroke="url(#gSupT)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M28 18c10 0 12 4 12 14s-2 14-12 14" fill="none" stroke="url(#gSupT)" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Damissa</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M26 18 L26 46 M24 26 L40 26 M24 34 L36 34" fill="none" stroke="url(#gSupT)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Figueira</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M22 44 L22 24 L32 38 L42 24 L42 44" fill="none" stroke="url(#gSupT)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">MR_BOSS_578</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M32 18v22a6 6 0 01-10 0" fill="none" stroke="url(#gSupT)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">jpmarques</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M38 22c0-4-4-6-6-4s-4 4-2 6 6 4 6 8-2 6-6 6-6-4-4-6" fill="none" stroke="url(#gSupT)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Scofield</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+<div class="team-card glass-card rounded-2xl p-5 text-center hover:-translate-y-2 transition-all duration-500 group">
+<div class="team-avatar mx-auto mb-3">
+<svg viewBox="0 0 64 64" class="w-full h-full block">
+<rect width="64" height="64" rx="12" fill="#0b0b18"/>
+<rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="url(#gSup)" stroke-width="1.5" opacity=".5"/>
+<rect x="4.5" y="4.5" width="55" height="55" rx="7.5" fill="none" stroke="url(#gSup)" stroke-width=".5" opacity=".15"/>
+<path d="M38 20c-8-4-14 2-14 12s6 16 14 12" fill="none" stroke="url(#gSupT)" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="9" fill="#0b0b18" stroke="url(#gSup)" stroke-width="1.2"/>
+<path d="M47,49c-1,0-2,1-2,2v3c0,1,1,2,2,2h1v-7H47zM57,49c1,0,2,1,2,2v3c0,1-1,2-2,2h-1v-7H57zM48,49v-2c0-2.2,1.8-4,4-4s4,1.8,4,4v2" fill="none" stroke="url(#gSup)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<h4 class="font-orbitron font-bold text-white text-xs mb-1">Caleiras</h4>
+<p class="text-nc-gray text-[10px] tracking-wider mb-2">Suporte</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================== REGRAS SECTION ===================== -->
+<section id="regras" class="relative py-28 overflow-hidden">
+<div class="absolute inset-0 bg-nc-darker pointer-events-none">
+</div>
+<div class="cyber-grid absolute inset-0 opacity-5 pointer-events-none">
+</div>
+<!-- Protected Content Watermark -->
+<div class="protected-watermark absolute inset-0 pointer-events-none select-none overflow-hidden">
+<div class="watermark-text absolute text-nc-purple/5 font-orbitron font-black text-7xl sm:text-8xl leading-none" style="top:5%;left:-5%;transform:rotate(-25deg);white-space:nowrap">NEWCORE</div>
+<div class="watermark-text absolute text-nc-purple/5 font-orbitron font-black text-7xl sm:text-8xl leading-none" style="top:20%;left:10%;transform:rotate(-25deg);white-space:nowrap">CONFIDENCIAL</div>
+<div class="watermark-text absolute text-nc-purple/5 font-orbitron font-black text-7xl sm:text-8xl leading-none" style="top:38%;left:-8%;transform:rotate(-25deg);white-space:nowrap">NEWCORE</div>
+<div class="watermark-text absolute text-nc-purple/5 font-orbitron font-black text-7xl sm:text-8xl leading-none" style="top:55%;left:15%;transform:rotate(-25deg);white-space:nowrap">CONFIDENCIAL</div>
+<div class="watermark-text absolute text-nc-purple/5 font-orbitron font-black text-7xl sm:text-8xl leading-none" style="top:72%;left:-5%;transform:rotate(-25deg);white-space:nowrap">NEWCORE</div>
+<div class="watermark-text absolute text-nc-purple/5 font-orbitron font-black text-7xl sm:text-8xl leading-none" style="top:88%;left:10%;transform:rotate(-25deg);white-space:nowrap">CONFIDENCIAL</div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto px-6">
+<div class="text-center mb-16 section-header">
+<div class="inline-block px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-xs tracking-widest uppercase mb-4">Regulamento</div>
+<h2 class="font-orbitron font-black text-4xl sm:text-5xl text-white mb-4">          Regras do <span class="text-gradient">Servidor</span>
+</h2>
+<p class="text-nc-gray max-w-lg mx-auto leading-relaxed">Respeitar as regras é essencial para manter a qualidade da experiência de todos.</p>
+</div>
+<div class="protected-content" onselectstart="return false" oncopy="return false" oncontextmenu="return false">
+
+<h2 class="font-orbitron font-black text-2xl sm:text-3xl text-white mb-6 mt-2">Regras e diretrizes:</h2>
+
+<!-- Introdução -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Introdução</h3>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É com grande entusiasmo que damos as boas vindas ao nosso servidor.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Somos um servidor de Roleplay dedicado à criação de experiências imersivas, onde cada história ganha vida através da criatividade e do compromisso dos nossos membros. Aqui, valorizamos profundamente a construção de narrativas ricas, o desenvolvimento contínuo e a máxima coerência na criação de personagens realistas.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">O nosso objetivo vai muito além de simples interações, pretendemos construir uma comunidade sólida, baseada em pilares como o respeito, a educação e a evolução constante. Cada jogador tem a oportunidade de contribuir para um universo dinâmico, onde as decisões importam, as ações têm consequências e cada personagem possui a sua própria identidade e trajetória única.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Todos os membros têm de ter o objetivo de investir no desenvolvimento das suas personagens, explorando histórias , relações complexas e momentos marcantes que enriquecem o Roleplay como um todo. Acreditamos que é através deste compromisso coletivo que conseguimos criar um ambiente autêntico, imersivo e memorável para todos.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Todas as personagens estão situados em Los Santos no estado de San Andreas</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Se procuras um espaço onde a qualidade do Roleplay é levada a sério, onde a comunidade é acolhedora e onde podes dar asas à tua criatividade, então estás no lugar certo.</p>
+
+<!-- Segurança e Privacidade -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Segurança e Privacidade</h3>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Proteção de Dados: Os jogadores devem garantir a segurança das suas informações pessoais e evitar compartilhá-las com outros jogadores sem um consentimento mútuo. Quaisquer informações solicitadas pela equipa da STAFF serão especialmente protegidas e nunca divulgadas.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Confidencialidade de Informações Sensíveis: Dados confidenciais, como senhas e detalhes de pagamento, não devem ser compartilhados com o servidor nem com os respectivos membros.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Prevenção contra Hacking e Exploits: Qualquer tentativa de hacking, exploração de falhas ou uso de modificações não autorizadas é estritamente proibida. Tal comportamento resultará em medidas disciplinares, incluindo o banimento do jogador.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer bug que encontres deve ser reportado à STAFF.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Alterações nas Regras do Servidor: A equipa da STAFF é a responsável de modificar ou atualizar estas regras a qualquer momento, notificando previamente os jogadores.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Cumprimentos das Regras: É da responsabilidade dos jogadores se familiarizarem e cumprirem todas as regras e regulamentos do servidor. Em caso de descumprimento, a Equipa da STAFF se reserva ao direito de aplicar punições conforme as Regras e Diretrizes do servidor e da comunidade.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Resolução de Conflitos: Em caso de conflitos ou disputas entre jogadores, a equipa da STAFF poderá intervir, visando solucionar o conflito. A STAFF está comprometida com a comunidade em tentar resolver qualquer conflito, seja por meio de tickets ou conversas por voz, de acordo com a preferência do jogador.</p>
+
+<!-- VIPs -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">VIPs</h3>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Casas/carros: Após a compra de casas/carros VIP é proibida a sua venda IC.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Prazo: Caso um jogador do nosso servidor deixe de jogar por um prazo de 2 meses (sem aviso prévio), poderá perder qualquer das suas recompensas VIPs incluindo as suas personagens dentro da comunidade.</p>
+
+<!-- Regras do Servidor -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Regras do Servidor</h3>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Conduta do Jogador</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Respeito mútuo: Todos os jogadores devem interagir de forma respeitosa e considerada uns com os outros.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Zero Tolerância ao Assédio: Qualquer forma de assédio, discriminação ou comportamento ofensivo para com os outros jogadores, será punida com o banimento do jogador permanentemente.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Personagens: Na nossa comunidade é necessário manter a coerência e plausibilidade das personagens dentro do contexto do servidor, evitando atitudes ilógicas, irreais ou exageradamente distantes da história do teu personagem.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Má compreensão/ignorância do cumprimentos das Regras: Não saber ou entender mal as regras não é uma justificativa aceitável. Qualquer dúvida deve ser esclarecida através de ticket, portanto, alegar desconhecimento das regras não será uma desculpa válida.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Sair de Roleplay: Deves representar o papel da tua personagem em todas as ocasiões. Não podes interromper, empatar ou anular o roleplay, a menos que um administrador diga-te para o fazer. É expressamente proibido falar fora da personagem, se estiveres no meio de uma situação de Roleplay e alguém tentar perturbar a tua representação, deves ignorá-lo.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Candidaturas: Todas as candidaturas devem ser feitas pela própria pessoa, sendo completamente proibido o uso de Inteligência Artificial (como ChatGPT, Bing GPT-4, etc.).</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">AFK: É permitido ficar inativo/AFK até 10 minutos, desde que não te encontres numa área altamente povoada ou num local onde seja provável que alguém tente criar um ambiente de roleplay contigo. Se estiveres AFK em público, estarás por tua conta e risco.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Farming excessivo</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É proibido farmar intensivamente / excessivamente no servidor, especialmente em horário "prime"</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Character Kill (CK)</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Quando é dado um CK tudo o que pertence a esse personagem nesse momento "morre".</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Tu como responsável do teu personagem não podes em altura alguma ficar com qualquer pertence da personagem anterior seja de maneira direta ou indireta.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer pedido de CK deverá ser tratado por ticket com uma razão plausível.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Metagaming</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">A utilização de informações obtidas fora de personagem em roleplay por qualquer meio é definida como metagaming e não é permitido.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É proibido estar em conversações de voz durante a prática de roleplay em Discord, Teamspeak, ou outra plataforma de forma a comunicar informações fora do personagem a ser utilizado no personagem.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exemplo: Estar numa chamada de discord a dar informações da localização da tua personagem</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Powergaming</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Powergaming pode ser definido como a prática de abusos de mecânicas para obter algum tipo de vantagem sobre os restantes jogadores da comunidade, este mesmo também abrange a realização de ações através de /me com mecânicas que não existem ou não estão presentes no jogo.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exemplo:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Entrar num carro, algemado e de porta fechada;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Sair do Hospital a correr logo a seguir de ser curado;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Fazer /me algema sujeito à cama;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Uso de Taser dentro da água ou em altas velocidades;</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Character Kill (CK)</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Quando é dado um CK tudo o que pertence a esse personagem nesse momento "morre".</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Tu como responsável do teu personagem não podes em altura alguma ficar com qualquer pertence da personagem anterior seja de maneira direta ou indireta.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer pedido de CK deverá ser tratado por ticket com uma razão plausível.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Metagaming</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">A utilização de informações obtidas fora de personagem em roleplay por qualquer meio é definida como metagaming e não é permitido.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É proibido estar em conversações de voz durante a prática de roleplay em Discord, Teamspeak, ou outra plataforma de forma a comunicar informações fora do personagem a ser utilizado no personagem.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exemplo: Estar numa chamada de discord a dar informações da localização da tua personagem</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Powergaming</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Powergaming pode ser definido como a prática de abusos de mecânicas para obter algum tipo de vantagem sobre os restantes jogadores da comunidade, este mesmo também abrange a realização de ações através de /me com mecânicas que não existem ou não estão presentes no jogo.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exemplo:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Entrar num carro, algemado e de porta fechada;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Sair do Hospital a correr logo a seguir de ser curado;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Fazer /me algema sujeito à cama;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Uso de Taser dentro da água ou em altas velocidades;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido sair do servidor enquanto estás no meio de um cenário de roleplay. Por exemplo, se estiveres a roubar uma casa, a fugir da polícia ou se foste abatido. Se o jogo travar ou se precisares sair por motivos pessoais, deves informar as pessoas envolvidas via servidor de discord ou pelo comando /ooc dentro do jogo.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Sense Roleplay</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É obrigatório o uso de BOM SENSO e COERÊNCIA em cada ação praticada no servidor (em maior parte dos casos é so pensar "isto faz sentido?")</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exemplos:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">-A vida de um Local (NPC) é tão importante como a vida de um player. Dito isto, deves ter medo deles nos cenários adequados para isso e suspeitar deles nos mesmos cenários.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Cop Bait</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido iniciar ou forçar um roleplay com o intuito de atrair a polícia sem uma razão válida.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Random Death Match (RDM)</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido matar ou tentar matar outro jogador sem um motivo válido.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Vehicle Death Match (VDM)</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido usar um veículo para matar ou tentar matar outro jogador sem uma razão justificável.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Fail Roleplay</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Inclui falhas evidentes na interpretação do roleplay e interações irrealistas, como médicos que ignoram pacientes ou polícias que ignoram crimes.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Geralmente, está associado ao senso comum em interações humanas, e a STAFF irá interpretar qualquer situação conforme necessário.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Renascer no Hospital " Dar E"</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É também considerado fail roleplay dar  "E"  e voltar ao local onde o roleplay onde o levou a dar "E" aconteceu</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Programas Externos</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não são permitidos modificações externas ao FiveM que te deem uma vantagem injusta sobre outros jogadores. Deves utilizar o bom senso antes de instalar programas ou mods, porque se for descoberto que estás a utilizar algo que não deves, serás banido. Se tiveres dúvidas sobre se uma modificação é permitida, deves perguntar a um membro da STAFF via ticket.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exemplos:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Aimbot, autoclickers, etc</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Mods gráficos de "tiraça" (noites mais claras, remoção de objetos, remoção da chuva e tempo, miras no ecrã)</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Perda de Itens</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">A STAFF não se responsabiliza por itens perdidos devido a bugs, itens colocados nos carros de NPCs e drops ao chão, não sendo devolvido qualquer tipo de item ou dinheiro.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Zonas</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">No servidor só existem duas proibições de roleplays em qualquer zona específica, Fort Zancudo e Porta-Aviões militar, no entanto existem zonas que devem ter o seu devido cuidado ao realizar-se roleplays de confrontos ou agressivos.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Estabelecimentos Hospitalares;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Estabelecimentos Governamentais;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Estabelecimentos da Polícia;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">A equipa STAFF alerta que os ataques a estes estabelecimentos devem ser feitos como último recurso de roleplay, existem muitas outras possibilidades criativas para ser alcançado o objetivo final.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Coerência de Roleplay</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Visa-se a coerência de personagem no servidor NewCore RP, ou seja, pretende-se que se realize um roleplay que faça sentido para as histórias das personagens e que não seja um roleplay fraco. Relativamente a esta regra poderá ser atribuída uma punição mais grave dependendo da envolvência deste mesmo roleplay.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Espera-se que:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Exista rivalidade entre bairros;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Existe coerência na escolha dos carros que cada personagem tenha/utilize;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Existe coerência nas fontes de rendimento de cada personagem tendo em conta a sua história;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Exista coerência e história por parte dos assaltantes em qualquer assalto;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Exista coerência nas escolhas das personagens em atos terroristas (atacar um hospital, polícia, governo, etc)</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Exista coerência no envolvimento de personagens em Roleplays para uma boa história.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Exista coerência no uso de roupas adequadas ao trabalho legal que estiverem a desempenhar, isto não se aplica ao ilegal.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Proibições</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Visando mais uma vez a coerência de personagens no servidor, ou seja, pretende-se que se realize um roleplay que faça sentido para as histórias das personagens e que não seja um roleplay fraco, foram elaboradas proibições específicas para cenários que acabaram por se tornar inconvenientes para o Roleplay em geral do servidor:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É proibido/a:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">O roubo de veículos de emergência para efeitos de fuga, exceto quando devidamente justificado pelo Roleplay;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Utilizar "/me morto", "/me em coma",etc, para escapar a Rps com outros jogadores. Ao efetuar esta ação significa CK na personagem.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Ser tratado no Hospital e voltar ao roleplay em que estavas inserido, deves não voltar ao local onde as pessoas "te mataram" nos próximos 45 minutos.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Chamar qualquer serviço (Polícia, Hospital, Mecânicos) com a intenção pura de roubar/sequestrá-los;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">A utilização de conteúdo gravado para benefício de RP, exceto se for feito RP para tal;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">O uso de capacete para a realização de roleplays agressivos. (Exceto Polícia);</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Proibido levar ou forçar alguém a retirar de um banco, ATM ou casa qualquer tipo de bem ou dinheiro;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Numa situação normal não deves ter um refém contigo mais de 30 minutos. (Reféns ficarem sem colaborar durante esse tempo só para serem soltos com base na regra, resultará em punição para o refém em questão por negar roleplay);</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Não é permitido roubar itens de veículos em zonas de trabalholegal ou estabelecimentos legais sem motivo ou roleplay por trás para tal acontecimento. (veículos abandonados na rua ou em sítios aleatórios são exceção à regra)</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido o uso de props em roleplays agressivos, proteção de territórios, locais de farm, perseguições, assaltos e tiroteios. Estes devem ser usados para completar roleplays e não para benefício próprio.</p>
+
+<!-- Regras de Personagem -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Regras de Personagem</h3>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Nomes Proibidos</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Na criação de personagens, associadas à tua conta e salvo exceção ou autorização da STAFF, a criação  de personagens que utilizem nomes de celebridades reais, nomes irrealistas (Bate Muma, Toma Aqui, etc..) e nomes divertidos que existem na vida, mas que ainda podem ser considerados "troll". O uso deste tipo de nomes irá ter com consequência a eliminação do devido personagem.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Personagem "Troll"</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Espera se que todas as personagens do servidor tenham aspeto realista . O não cumprimento desta regra terá como eliminação de personagem sem qualquer aviso prévio.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Contas</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É do senso comum que toda a comunidade tenha noção das coisas que pode e não fazer com a sua conta, dentro desta regra irá envolver as questões mais generalizadas sobre o senso comum e o cuidado a ter com cada conta que esteja relacionada com o GTA V ou FiveM.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitida a utilização de qualquer programa de camuflagem de IP (a utilização de qualquer programa como VPNs ou Proxys).</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É de evitar o envio de mensagens a Administradores com o assunto de pedidos de unbans ou resolução de tickets;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido a partilha de contas Steam ou Rockstar para jogar no nosso servidor (salvo exceções autorizadas pela STAFF);</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">No contexto de partilha de routers (IPs) deve ser informado de imediato à STAFF que existe uma partilha de router para deixar a STAFF informada sobre futuros problemas que possam existir</p>
+
+<!-- Regras de Criminalidade -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Regras de Criminalidade</h3>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Todos os membros de grupos/gangues têm o direito de tentar manter o seu anonimato ao máximo ou não.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É proibido realizar "parcerias" entre gangues (exceto entre grupos com funções diferentes).</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É permitido usar a voz do jogador de forma a reconhecer e identificar especificamente alguém que praticou um crime/cenário de roleplay, por exemplo, se um jogador com um casaco vermelho comete um roubo e a polícia testemunhou o ato, pode reconhecer o jogador com base na voz a partir daí o roleplay decorre normalmente.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Para não seres reconhecido após um crime/cenário de roleplay, basta trocar de roupa/máscara, etc.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Caso se dê a prática de um crime/ cenário de roleplay usando a roupa oficial de uma organização/gangue, esse crime pode ser associado à mesma.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Quando um indivíduo é preso e está a ser processado (significa que ele vai ser transportado ou já está no departamento de polícia para processamento) e o servidor reinicia, estes são obrigados a retornar para o departamento da polícia para dar continuidade ao cenário de roleplay assim que retornarem ao servidor.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Utensílios que são necessários para outras funcionalidades, como ferramentas, não podem ser utilizados para praticar crimes. Por exemplo, martelos.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer atividade ilegal deve ter um sentido e objetivo em roleplay. Assaltos, Tráfico de Droga e Extorsão devem ter um motivo claro e não devem ser realizadas de forma aleatória ou sem contexto.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Os jogadores envolvidos em atividades ilegais devem estar preparados para enfrentar as consequências das suas ações, incluindo a possibilidade de prisão, conflito com outros grupos, ou mesmo a morte permanente da personagem (CK), se justificado.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Gere os recursos, como armas e dinheiro, de forma realista. O abuso ou a acumulação excessiva de recursos sem justificação pode prejudicar a imersão do roleplay.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Equipamento DPLS e SEM</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É permitido roubar equipamento tático utilizado pela DPLS e SEM, quando os mesmos se encontram a exercer funções básicas (dentro de serviço e fardados). O mesmo se aplica a qualquer conteúdo dentro dos veículos de emergência.</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Condições</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Pedimos que tenham "sense", ou seja, a situação tem de ser pensada e tem de ter um porquê por de trás, o teu personagem deve ter a noção de que roubar um polícia tem consequências gravíssimas;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Se por parte da STAFF, for detectado o abuso desta exceção, o jogador ficará sujeito a punições severas.</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Exceção</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">No caso de um funcionário público estiver envolvido, exclusivamente, em uma operação tática no território de alguma organização ilegal e acabar por ser apanhado ou gravemente ferido pode ser revistado e removido do corpo unicamente os seguintes itens:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Caixa de Munições/Balas;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Coletes;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Todos os restantes itens que não sejam equipamento tático - Kits médicos e afins.</p>
+
+<!-- Situações de Roleplay -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Situações de Roleplay</h3>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Uso de /me's</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">O comando /me deve ser usado apenas para fins de Roleplay.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Uso de Props</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">O uso de props é encorajado e deve ser integrado ao roleplay de maneira apropriada. A STAFF lembra a todos os jogadores de considerar a mentalidade do servidor e utilizar props sempre que for pertinente no cenário.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Gravações de Cenários de Roleplay</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É permitido gravar eventos de roleplay utilizando dispositivos como telemóveis, câmeras, body cams ou máquinas fotográficas. Para os membros da Polícia, o uso da bodycam deve ser feito com o prop específico no peito.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer roleplay que aconteça em estabelecimentos públicos pode ser usado pelo motivo de câmeras de vigilância.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer local que visivelmente exista câmeras de vigilância.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer veículo oficial da DPLS ou SEM pode ser utilizado como Dash Cam.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Se estiverem na dúvida da utilização das gravações, devem sempre abrir um ticket e questionar a STAFF antes da utilização das mesmas.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Interações/Intenções criminosas</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não é permitido iniciar o roubo a um jogador sem motivo em roleplay, o roleplay tem de ser priorizado. Não pode ser só "porque sim".</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Roubar jogadores em empregos legais deve ser iniciado com um roleplay adequado/elaborado com a vítima.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É permitido interferir em roleplays agressivos em andamento no qual não esteja envolvido, caso haja um motivo válido em Roleplay.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Second Char</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Apelamos a que quando obtêm a segunda personagem, devem ter a noção de que se a vossa primeira personagem ocupa cargos de responsabilidade e que condicionam o funcionamento de alguma empresa privada/pública e o bom funcionamento do servidor devem ter isso em consideração, podendo haver consequências em roleplay.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Se quebrarem alguma regra, a STAFF irá rever a existência da vossa segunda personagem, podendo ser-vos removida, não existindo a possibilidade de reembolso.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Assaltos</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Durante o decorrer do Roleplay geral do servidor, é normal que existam vários assaltos diariamente, de forma a ser tornar em uma melhor experiência para todos, deste modo foram elaboradas as seguintes condições/regras para que sejam encontradas todas as condições de divertimento para todo o tipo de jogadores.</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Condições</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não deves praticar "Smash and Grab", referindo unicamente à iniciação de um assalto a um estabelecimento e saída imediata sem dar oportunidade ao mínimo Roleplay exigido, especialmente com a DPLS. Salvo ATM e CASAS.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não deves utilizar NPCs como reféns, apenas com autorização da STAFF.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não podes iniciar assaltos (excepto casas) 30 minutos antes e depois do Restart Automático;</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Em situações em que o botão de pânico é pressionado por parte da Polícia, os intervenientes limite (Polícia) traduzem-se em todos os agentes disponíveis</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Limites</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Para um bom funcionamento das condições mencionadas anteriormente e especialmente para o decorrer do Roleplay no servidor foram delineados limites de intervenientes em cada assalto, tendo em conta a "Regra Geral" com a limitação de 4 intervenientes em Roleplays Ilegais/Agressivos (Exceto Guerras de Grupos)</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Assalto a Lojas | 4 Ilegais e 8 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Assaltos a Casas | 4 Ilegais e 8 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Boosting | 4 Ilegais e 8 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Assalto aos ATM | 4  Ilegais e 8 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Assalto à Ammunation | 6 Ilegais e 12 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Assalto à Joalharia | 6 Ilegais e 12 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-1">Assalto ao Banco Fleeca | 6 Ilegais e 12 Polícias</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Assalto ao Banco Principal | 8 Ilegais e 16 Polícias</p>
+
+<!-- Regras de Grupos -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">Regras de Grupos</h3>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Regras Padrão - Empresas</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">As empresas  estão encaminhadas desde o início do servidor a terem como missão principal fornecer Roleplay a outros e ajudar na encenação de todo o tipo de cenários que tenham que enfrentar. Com isto dito, a equipa do NewCoreRP viu-se na obrigação de criar certas condições para a realização de um Roleplay exemplar.</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Condições</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Qualquer tipo de corrupção/associação criminosa é expressamente proibido enquanto funcionário público, a não ser pela aprovação da STAFF via ticket.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É permitido a Supervisores, Comando e Alto Comando da polícia terem outros personagens em grupos criminosos.</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Exceção</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">No caso de um funcionário estiver envolvido, exclusivamente, em uma operação de algum departamento de investigação da LSPD ou relacionado diretamente como membro do estado com o fim destinado à investigação poderá envolver-se em esquemas CONTROLADOS de corrupção/associação criminosa.</p>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Regras Padrão - Grupos Ilegais</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Os grupos ilegais estão encaminhadas desde o início do servidor, com a ajuda da Direção/Gestão (STAFF), a ter como obrigação um roleplay exemplar perante as regras presentes neste documento. Com isto dito, a equipa New Core RP viu-se na obrigação de criar certas condições para a realização de um Roleplay exemplar.</p>
+
+<h5 class="font-semibold text-white text-base mb-3 mt-6">Condições</h5>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Apelamos ao sense rp consoante os objetivos, história e "nível" daorganização, por exemplo:</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Pessoas pertencentes a uma gangue de rua têm orgulho em ser da sua zona e do seu grupo, por isso, agem para proteção do local, bem estar da comunidade, vestem símbolos ou cores do seu grupo.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Um grupo criminoso que se equipara a uma máfia tem de querer desenvolver negócios, controlar e passar despercebido (maior parte das vezes) devido ao alto risco do tipo de negócio feito tanto contra o estado como contra outros grupos.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não existe número máximo de membros oficiais por cada Organização Ilegal contudo para se tornarem "oficiais" devem ser pelo menos 4 membros.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">É necessário fornecer e atualizar uma lista de membros oficiais sempre que alguém entra/sai da Organização.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Todos os moradores estão proibidos de se envolverem em RPs de guerras ou ataques.</p>
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Não são permitidas alianças entre grupos em guerras ou confrontos contra a Polícia.</p>
+
+<!-- ROLEPLAY AGRESSIVO -->
+<h3 class="font-orbitron font-bold text-white text-xl mb-4 mt-10 pb-2 border-b border-nc-purple/20">ROLEPLAY AGRESSIVO</h3>
+
+<h4 class="font-orbitron font-bold text-white text-lg mb-3 mt-8">Limite de Rps agressivos:</h4>
+
+<p class="text-nc-gray text-sm leading-relaxed mb-3">Para uma boa conduta, o número máximo estipulado para roleplays agressivos será no total de 12.</p>
+
+</div>
+<!-- Legal Copyright Notice -->
+<div class="mt-12 px-6 py-4 rounded-xl border border-red-500/20 bg-red-500/5 text-center">
+<p class="text-red-400/60 text-xs font-outfit leading-relaxed max-w-2xl mx-auto">
+<strong class="text-red-400/80 tracking-wider">© 2024 NewCore Roleplay. Todos os direitos reservados.</strong><br>
+Este conteúdo é propriedade exclusiva do NewCore Roleplay. A reprodução, distribuição ou modificação não autorizada deste material é estritamente proibida e sujeita a medidas legais. Ao aceder a esta página, concordas com os nossos termos de utilização.
+</p>
+</div>
+</div>
+</section>
+  <!-- ===================== GALERIA SECTION ===================== -->
+  <section id="galeria" class="relative py-28 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-nc-darker via-nc-black to-nc-darker pointer-events-none"></div>
+    <div class="cyber-grid absolute inset-0 opacity-5 pointer-events-none"></div>
+
+    <!-- Floating neon orbs -->
+    <div class="gallery-orb gallery-orb-1 absolute w-[500px] h-[500px] rounded-full pointer-events-none"></div>
+    <div class="gallery-orb gallery-orb-2 absolute w-[350px] h-[350px] rounded-full pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 section-header">
+        <div class="inline-block px-3 py-1 rounded-full border border-nc-purple/30 bg-nc-purple/10 text-nc-purple-glow text-xs tracking-widest uppercase mb-4">Galeria</div>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl text-white mb-4">
+          O Mundo de <span class="text-gradient">NewCore</span>
+        </h2>
+        <p class="text-nc-gray max-w-xl mx-auto leading-relaxed">Momentos únicos capturados dentro do servidor. Uma cidade viva, histórias reais.</p>
+      </div>
+      <!-- ===================== DEPARTAMENTO DE POLÍCIA ===================== -->
+      <div class="gallery-category mb-16">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent to-nc-blue/40"></div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-nc-blue-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="font-orbitron text-sm font-bold tracking-widest text-nc-blue-electric uppercase">Departamento de Polícia</span>
+          </div>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent to-nc-blue/40"></div>
+        </div>
+        <p class="text-nc-gray text-sm text-center mb-8 max-w-2xl mx-auto">Os homens e mulheres responsáveis por manter a ordem e proteger os cidadãos de Los Santos.</p>
+        <div class="gallery-grid grid grid-cols-2 md:grid-cols-3 gap-5">
+          <!-- Patrulha Tática (Hero) -->
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer md:col-span-2 md:row-span-2" data-index="1">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria2.png" alt="Patrulha Tática" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-blue/30 text-nc-blue-electric border border-nc-blue/30">Patrulha</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-lg">Patrulha Tática</h4>
+                <p class="text-nc-gray text-sm mt-0.5">Operação especial da polícia</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operação Encoberta -->
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="14">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria15.png" alt="Operação Encoberta" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Encoberta</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Operação Encoberta</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Missão secreta na cidade</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Momentos triste -->
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="15">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria16.png" alt="Momentos triste" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">Mais um Dia</span>
+                </div>
+<h4 class="font-orbitron font-bold text-white text-base">Momentos triste</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Velório</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Treino Tático -->
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="20">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria21.png" alt="Treino Tático" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-cyan/20 text-nc-cyan border border-nc-cyan/20">Treino</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Treino Tático</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Preparação da equipa</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patrulha Urbana -->
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="21">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria22.png" alt="Patrulha Urbana" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-blue/30 text-nc-blue-electric border border-nc-blue/30">Patrulha</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Patrulha Urbana</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Segurança em movimento</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Base Operacional -->
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="22">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria23.png" alt="Base Operacional" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Base</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Base Operacional</h4>
+                <p class="text-nc-gray text-xs mt-0.5">K9</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== CIDADE & ARQUITETURA ===================== -->
+      <div class="gallery-category mb-14">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent to-nc-purple/40"></div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-nc-purple-glow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <span class="font-orbitron text-sm font-bold tracking-widest text-nc-purple-glow uppercase">Cidade & Arquitetura</span>
+          </div>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent to-nc-purple/40"></div>
+        </div>
+        <div class="gallery-grid grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer md:col-span-2 md:row-span-2" data-index="0">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria1.png" alt="City view" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Cidade</span>
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-cyan/20 text-nc-cyan border border-nc-cyan/20">Noturna</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-lg">Vista Panorâmica</h4>
+                <p class="text-nc-gray text-sm mt-0.5">NewCore ao anoitecer</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="3">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria4.png" alt="Penthouse" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">VIP</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Penthouse Luxo</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Vida alta na cidade</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="4">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria5.png" alt="Aerial view" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-cyan/20 text-nc-cyan border border-nc-cyan/20">Aérea</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Vista de Pássaro</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Cidade infinita</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="6">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria7.png" alt="Suburb" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">NewCore</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Vila Nova</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Suburbano relaxado</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="7">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria8.png" alt="Highway" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-cyan/20 text-nc-cyan border border-nc-cyan/20">Estrada</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Autoestrada</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Rumo ao horizonte</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="16">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria17.png" alt="Marina" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-blue/30 text-nc-blue-electric border border-nc-blue/30">Marina</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Marina Bay</h4>
+                <p class="text-nc-gray text-xs mt-0.5">À beira-mar</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="17">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria18.png" alt="Urban center" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Urbano</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Centro Urbano</h4>
+                <p class="text-nc-gray text-xs mt-0.5">O coração da cidade</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="18">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria19.png" alt="Sunset" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">Pôr do Sol</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Pôr do Sol</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Fim de tarde perfeito</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== VIDA NOTURNA ===================== -->
+      <div class="gallery-category mb-14">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent to-nc-cyan/40"></div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-nc-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <span class="font-orbitron text-sm font-bold tracking-widest text-nc-cyan uppercase">Vida Noturna</span>
+          </div>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent to-nc-cyan/40"></div>
+        </div>
+        <div class="gallery-grid grid grid-cols-2 md:grid-cols-3 gap-5">
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer md:col-span-2" data-index="5">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria6.png" alt="Night city" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Noite</span>
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-blue/20 text-nc-blue-electric border border-nc-blue/20">Neon</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-lg">Horizonte Neon</h4>
+                <p class="text-nc-gray text-sm mt-0.5">Onde tudo acontece</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="11">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria12.png" alt="Meeting point" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-cyan/20 text-nc-cyan border border-nc-cyan/20">Encontro</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Ponto de Encontro</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Onde tudo começa</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="19">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria20.png" alt="Community" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-cyan/20 text-nc-cyan border border-nc-cyan/20">Comunidade</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Comunidade</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Juntos somos mais fortes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== AÇÃO & AVENTURA ===================== -->
+<div class="gallery-category mb-14">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-500/40"></div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="font-orbitron text-sm font-bold tracking-widest text-amber-400 uppercase">Ação & Aventura</span>
+          </div>
+          <div class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-500/40"></div>
+        </div>
+        <div class="gallery-grid grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer md:col-span-2" data-index="9">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria10.png" alt="Air rescue" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">Heli</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-lg">Resgate Aéreo</h4>
+                <p class="text-nc-gray text-sm mt-0.5">Operação especial</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="10">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria11.png" alt="Daily life" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Vida</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Dia a Dia</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Rotina na cidade</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="13">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria14.png" alt="Luxury" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">Luxo</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Vida de Luxo</h4>
+                <p class="text-nc-gray text-xs mt-0.5">O melhor da cidade</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="2">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria3.png" alt="Intervenção Tática" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">Ação</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Intervenção Tática</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Força de elite em ação</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="8">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria9.png" alt="Mais um Dia" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/20">Ação</span>
+                </div>
+<h4 class="font-orbitron font-bold text-white text-base">Mais um Dia</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Velório</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer" data-index="12">
+            <div class="gallery-img-wrap relative w-full h-full">
+              <img src="assets/images/galeria13.png" alt="Operação Noturna" class="gallery-img w-full h-full object-cover" />
+              <div class="gallery-neon-border absolute inset-0 rounded-2xl pointer-events-none"></div>
+              <div class="gallery-corner top-left"></div>
+              <div class="gallery-corner top-right"></div>
+              <div class="gallery-corner bottom-left"></div>
+              <div class="gallery-corner bottom-right"></div>
+            </div>
+            <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-nc-black/90 via-nc-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
+              <div class="gallery-overlay-content transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="gallery-tag px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-nc-purple/30 text-nc-purple-glow border border-nc-purple/30">Noturna</span>
+                </div>
+                <h4 class="font-orbitron font-bold text-white text-base">Operação Noturna</h4>
+                <p class="text-nc-gray text-xs mt-0.5">Segurança após o anoitecer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</section>
+<!-- ===================== COMO ENTRAR SECTION ===================== -->
+<section id="como-entrar" class="relative py-28 overflow-hidden">
+<div class="absolute inset-0 bg-nc-darker pointer-events-none">
+</div>
+<div class="cyber-grid absolute inset-0 opacity-5 pointer-events-none">
+</div>
+<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-nc-purple/5 blur-3xl rounded-full pointer-events-none">
+</div>
+<div class="relative z-10 max-w-5xl mx-auto px-6">
+<div class="text-center mb-16 section-header">
+<div class="inline-block px-3 py-1 rounded-full border border-nc-purple/30 bg-nc-purple/10 text-nc-purple-glow text-xs tracking-widest uppercase mb-4">Como Entrar</div>
+<h2 class="font-orbitron font-black text-4xl sm:text-5xl text-white mb-4">          Entrar no <span class="text-gradient">Servidor</span>
+</h2>
+<p class="text-nc-gray max-w-xl mx-auto leading-relaxed">Segue estes passos simples e começa a tua aventura no NewCore Roleplay.</p>
+</div>
+<!-- Steps -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Step 1 -->
+<div class="step-card glass-card rounded-2xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all duration-500 md:col-span-2">
+<div class="step-number flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#5865F2] to-[#7289DA] flex items-center justify-center font-orbitron font-black text-white text-lg shadow-lg shadow-[#5865F2]/30">1</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-[#5865F2]" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+</svg>
+<h3 class="font-orbitron font-bold text-white text-lg">Entrar no Discord</h3>
+</div>
+<p class="text-nc-gray text-sm leading-relaxed">O primeiro passo é entrar no Discord oficial do NewCore Roleplay para ter acesso à comunidade e às informações do servidor.</p>
+</div>
+<a href="https://discord.gg/x35dvAZFA7" class="step-btn flex-shrink-0 px-5 py-2.5 rounded-xl bg-[#5865F2]/10 border border-[#5865F2]/30 text-[#7289DA] text-sm font-semibold hover:bg-[#5865F2]/20 hover:border-[#5865F2]/50 transition-all duration-300 whitespace-nowrap">Entrar</a>
+</div>
+<!-- Step 2 -->
+<div class="step-card glass-card rounded-2xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all duration-500">
+<div class="step-number flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-nc-purple to-nc-purple-bright flex items-center justify-center font-orbitron font-black text-white text-lg shadow-lg shadow-nc-purple/30">2</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-nc-purple-glow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+</svg>
+<h3 class="font-orbitron font-bold text-white text-base">Ler as Regras</h3>
+</div>
+<p class="text-nc-gray text-sm leading-relaxed">Depois de entrar no Discord, lê atentamente todas as regras do servidor. é importante compreender as normas para garantir uma boa experiência para todos.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="step-card glass-card rounded-2xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all duration-500">
+<div class="step-number flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-nc-cyan to-nc-blue-bright flex items-center justify-center font-orbitron font-black text-white text-lg shadow-lg shadow-nc-cyan/30">3</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-nc-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+</svg>
+<h3 class="font-orbitron font-bold text-white text-base">Aceitar a Role de Verificação</h3>
+</div>
+<p class="text-nc-gray text-sm leading-relaxed">Após ler as regras, aceita a role de verificação para desbloquear os restantes canais e obter acesso ao servidor.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="step-card glass-card rounded-2xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all duration-500 md:col-span-2">
+<div class="step-number flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-nc-purple to-nc-blue-bright flex items-center justify-center font-orbitron font-black text-white text-lg shadow-lg shadow-nc-purple/30">4</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<svg class="w-5 h-5 text-nc-purple-glow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>
+</svg>
+<h3 class="font-orbitron font-bold text-white text-lg">Começar a Jogar</h3>
+</div>
+<p class="text-nc-gray text-sm leading-relaxed">Depois de concluir todos os passos anteriores, estás pronto para entrar no NewCore Roleplay e começar a criar a tua história.</p>
+</div>
+<a href="https://discord.gg/x35dvAZFA7" class="step-btn flex-shrink-0 px-6 py-2.5 rounded-xl btn-primary text-white text-sm font-bold whitespace-nowrap">Começar Agora</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================== DISCORD CTA SECTION ===================== -->
+<section id="discord" class="relative py-28 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-nc-black via-nc-purple/5 to-nc-black pointer-events-none">
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-nc-purple/8 blur-3xl rounded-full pointer-events-none">
+</div>
+<div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+<div class="discord-cta glass-card rounded-3xl p-12 border border-nc-purple/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-nc-purple/50 to-transparent">
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-nc-blue-bright/50 to-transparent">
+</div>
+<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#5865F2] to-[#7289DA] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-[#5865F2]/30">
+<svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+</svg>
+</div>
+<h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white mb-4">Junta-te à Comunidade</h2>
+<p class="text-nc-gray text-lg mb-8 max-w-xl mx-auto leading-relaxed">Mais de <span class="text-white font-semibold">680 membros</span> já fazem parte da família NewCore. Onde é que tu estás?</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<a href="https://discord.gg/x35dvAZFA7" id="discord-join-btn" class="btn-discord flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-white w-full sm:w-auto justify-center">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+</svg>            Entrar no Discord          </a>
+<a href="#como-entrar" class="btn-primary flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-white w-full sm:w-auto justify-center">
+<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>
+</svg>            Entrar no Servidor          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================== FOOTER ===================== -->
+<footer class="relative bg-nc-black border-t border-white/5 py-16">
+<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-nc-purple/30 to-transparent">
+</div>
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<!-- Brand -->
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-xl overflow-hidden shadow-lg shadow-nc-purple/40">
+<div class="logo-protect w-full h-full">
+<img src="assets/images/logo.png" alt="" class="w-full h-full object-cover">
+<div class="logo-protect-overlay" oncontextmenu="return false;"></div>
+</div>
+</div>
+<div>
+<span class="font-orbitron font-black text-white text-sm tracking-widest block">NEWCORE</span>
+<span class="font-outfit font-light text-nc-purple-glow text-xs tracking-[0.3em] uppercase">Roleplay</span>
+</div>
+</div>
+<p class="text-nc-gray text-sm leading-relaxed max-w-sm mb-6">"Onde cada história cria um novo mundo." O servidor de roleplay mais imersivo e inovador de Portugal.</p>
+<!-- Social Links -->
+<div class="flex items-center gap-3">
+<a href="https://discord.gg/x35dvAZFA7" id="footer-discord" aria-label="Discord" class="social-link w-10 h-10 rounded-lg glass-card flex items-center justify-center text-nc-gray hover:text-[#5865F2] hover:border-[#5865F2]/30 transition-all duration-300 border border-white/5">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.114a19.906 19.906 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+</svg>
+</a>
+<a href="https://www.tiktok.com/@newcore.rp" id="footer-tiktok" aria-label="TikTok" class="social-link w-10 h-10 rounded-lg glass-card flex items-center justify-center text-nc-gray hover:text-white hover:border-white/30 transition-all duration-300 border border-white/5">
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+<path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"/>
+</svg>
+</a>
+<a href="#" id="footer-instagram" aria-label="Instagram" class="social-link w-10 h-10 rounded-lg glass-card flex items-center justify-center text-nc-gray hover:text-[#E1306C] hover:border-[#E1306C]/30 transition-all duration-300 border border-white/5">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+</svg>
+</a>
+<a href="#" id="footer-youtube" aria-label="YouTube" class="social-link w-10 h-10 rounded-lg glass-card flex items-center justify-center text-nc-gray hover:text-[#FF0000] hover:border-[#FF0000]/30 transition-all duration-300 border border-white/5">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+</svg>
+</a>
+</div>
+</div>
+<!-- Links 1 -->
+<div>
+<h5 class="font-orbitron font-bold text-white text-xs tracking-widest uppercase mb-5">Navegação</h5>
+<ul class="space-y-3">
+<li>
+<a href="#inicio" class="text-nc-gray text-sm hover:text-white transition-colors">Início</a>
+</li>
+<li>
+<a href="#sobre" class="text-nc-gray text-sm hover:text-white transition-colors">Sobre</a>
+</li>
+<li>
+<a href="#equipa" class="text-nc-gray text-sm hover:text-white transition-colors">Equipa</a>
+</li>
+<li>
+<a href="#regras" class="text-nc-gray text-sm hover:text-white transition-colors">Regras</a>
+</li>
+<li>
+<a href="#galeria" class="text-nc-gray text-sm hover:text-white transition-colors">Galeria</a>
+</li>
+</ul>
+</div>
+<!-- Links 2 -->
+<div>
+<h5 class="font-orbitron font-bold text-white text-xs tracking-widest uppercase mb-5">Comunidade</h5>
+<ul class="space-y-3">
+<li>
+<a href="#" class="text-nc-gray text-sm hover:text-white transition-colors">Discord</a>
+</li>
+<li>
+<a href="#stats" class="text-nc-gray text-sm hover:text-white transition-colors">Estatísticas</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="logo-protect w-8 h-8 rounded-lg overflow-hidden shadow-lg shadow-nc-purple/30">
+<img src="assets/images/logo.png" alt="" class="w-full h-full object-cover">
+<div class="logo-protect-overlay rounded-lg" oncontextmenu="return false;"></div>
+</div>
+<div>
+<span class="font-orbitron font-black text-white text-xs tracking-widest block">NEWCORE</span>
+<span class="font-outfit font-light text-nc-purple-glow text-[10px] tracking-[0.3em] uppercase">Roleplay</span>
+</div>
+</div>
+<p class="copyright-notice text-nc-gray/40 text-[10px] tracking-[0.05em] font-light select-none">© NewCore Roleplay 2024. Todos os direitos reservados.</p>
+<div class="flex items-center gap-2 text-nc-gray/50 text-xs">
+<img src="assets/images/Xelon.png" alt="Xelon.ai" class="w-3.5 h-3.5 rounded-sm object-cover">
+<span>Desenvolvido por <span class="text-nc-gray/70 font-medium">Xelon.ai</span></span>
+</div>
+<div class="flex items-center gap-2 text-nc-gray/40 text-xs">
+<span class="w-2 h-2 rounded-full bg-red-500">
+</span>
+<span>Servidor fechado</span>
+
+</div>
+</div>
+</div>
+</footer>
+<!-- Welcome Sound -->
+<audio id="welcome-sound" src="assets/bemvindo.mp3" preload="auto"></audio>
+<!-- ===================== SCRIPTS ===================== -->
+<script src="assets/js/main.js">
+</script>
+</body>
+</html>
